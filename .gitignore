@@ -5,3 +5,4 @@ out
 /workspace.xml
 # Markdown personal settings
 /markdown.xml
+*.class
