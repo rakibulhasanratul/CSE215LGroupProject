@@ -6,7 +6,7 @@ public class ScratchBuilderOrder extends Order {
     private final double bareboneKitCost;
     private final boolean handLubedAndFilled;
 
-    ScratchBuilderOrder(
+    public ScratchBuilderOrder(
             String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary,
             double bareboneKitCost, boolean handLubedAndFilled
     ) throws InvalidOrderException {

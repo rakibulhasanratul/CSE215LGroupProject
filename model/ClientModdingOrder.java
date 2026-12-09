@@ -6,7 +6,7 @@ public class ClientModdingOrder extends Order {
     private final boolean requiredDesoldering;
     private final boolean foamAndStabTuning;
 
-    ClientModdingOrder(
+    public ClientModdingOrder(
             String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary,
             boolean requiredDesoldering, boolean foamAndStabTuning
     ) throws InvalidOrderException {
