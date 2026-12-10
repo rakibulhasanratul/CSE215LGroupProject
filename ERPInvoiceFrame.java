@@ -34,10 +34,10 @@ public class ERPInvoiceFrame extends JFrame {
 
         // load order histories at the start of the program
         try {
-            List<String> history = fileManager.loadOrderHistory();
-            outputArea.setText("--- PAST ORDERS (" + history.size() + ") ---\n");
+            List<String> history = this.fileManager.loadOrderHistory();
+            this.outputArea.setText("--- PAST ORDERS (" + history.size() + ") ---\n");
             for (String order : history) {
-                outputArea.append(order + "\n");
+                this.outputArea.append(order + "\n");
             }
         } catch (java.io.IOException ex) {
             outputArea.setText("Could not load order history.\n");
