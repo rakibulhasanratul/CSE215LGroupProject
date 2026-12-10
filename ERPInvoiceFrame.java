@@ -8,9 +8,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
+
+@SuppressWarnings("GrazieInspection")
 public class ERPInvoiceFrame extends JFrame {
-    private FileManager fileManager;
+    private final FileManager fileManager;
     private JComboBox<String> serviceTypeBox;
     private JTextField clientNameField;
     private JTextField switchCountField;
@@ -28,6 +31,17 @@ public class ERPInvoiceFrame extends JFrame {
     public ERPInvoiceFrame() {
         this.fileManager = new FileManager();
         this.setupUI();
+
+        // load order histories at the start of the program
+        try {
+            List<String> history = fileManager.loadOrderHistory();
+            outputArea.setText("--- PAST ORDERS (" + history.size() + ") ---\n");
+            for (String order : history) {
+                outputArea.append(order + "\n");
+            }
+        } catch (java.io.IOException ex) {
+            outputArea.setText("Could not load order history.\n");
+        }
     }
 
     public static void main(String[] args) {
@@ -39,9 +53,16 @@ public class ERPInvoiceFrame extends JFrame {
         this.setTitle("ERP Invoice Management System");
         this.setSize(750, 500);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setLayout(new BorderLayout(10, 10));
 
-        JPanel form = new JPanel(new GridLayout(0, 2, 5, 5));
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBackground(new Color(243, 243, 243));
+        panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        this.setContentPane(panel);
+
+        // layout - populating following css properties
+        // grid-template-columns: 1fr 1fr;
+        // gap: 5px;
+        JPanel form = new JPanel(new GridLayout(1, 2, 5, 5));
 
         final String[] serviceTypes = { "Scratch Build", "Client Modding" },
                 switchSources = { "In-House Custom", "Cherry MX", "Gateron", "Kailh" },
@@ -92,6 +113,12 @@ public class ERPInvoiceFrame extends JFrame {
         this.outputArea.setEditable(false);
 
         this.add(form, BorderLayout.WEST);
+        rushCheckBox.setBackground(new Color(243, 243, 243));
+        generateButton.setBackground(new Color(0, 103, 192));
+        generateButton.setForeground(Color.WHITE);
+        generateButton.setFocusPainted(false);
+
+        outputArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         this.add(new JScrollPane(this.outputArea), BorderLayout.CENTER);
 
         class EventListener implements ActionListener {
@@ -105,6 +132,9 @@ public class ERPInvoiceFrame extends JFrame {
     }
 
     private void processOrder() throws InvalidOrderException {
+        final double bareboneCost = 1200;
+        final int baseUnitPrice = 100;
+
         try {
             String client = this.clientNameField.getText().trim();
             if (client.isEmpty()) {
@@ -129,9 +159,9 @@ public class ERPInvoiceFrame extends JFrame {
             // As we just have two types of orders, we are not bound checking for other
             // indexes.
             if (this.serviceTypeBox.getSelectedIndex() == 0) {
-                order = new ScratchBuilderOrder(orderId, client, count, source, 1, specs, 120.0, true);
+                order = new ScratchBuilderOrder(orderId, client, count, source, baseUnitPrice, specs, bareboneCost, true);
             } else {
-                order = new ClientModdingOrder(orderId, client, count, source, 1, specs, true, true);
+                order = new ClientModdingOrder(orderId, client, count, source, baseUnitPrice, specs, true, true);
             }
 
             double baseTotal = order.calculateTotal();
@@ -152,6 +182,8 @@ public class ERPInvoiceFrame extends JFrame {
                     JOptionPane.ERROR_MESSAGE);
         } catch (InvalidOrderException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Invalid Order", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e){
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Exception", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
