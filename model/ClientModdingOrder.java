@@ -7,9 +7,9 @@ public class ClientModdingOrder extends Order {
     private final boolean foamAndStabTuning;
 
     public ClientModdingOrder(
-            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary,
-            boolean requiredDesoldering, boolean foamAndStabTuning
-    ) throws InvalidOrderException {
+            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
+            String switchSpecSummary,
+            boolean requiredDesoldering, boolean foamAndStabTuning) throws InvalidOrderException {
         super(orderID, clientName, switchCount, switchSource, baseUnitPrice, switchSpecSummary);
         this.requiredDesoldering = requiredDesoldering;
         this.foamAndStabTuning = foamAndStabTuning;

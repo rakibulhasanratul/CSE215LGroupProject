@@ -10,9 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
-
-@SuppressWarnings("GrazieInspection")
-public class ERPInvoiceFrame extends JFrame {
+public class ERPInvoiceFrame extends JFrame implements ActionListener {
     private final FileManager fileManager;
     private JComboBox<String> serviceTypeBox;
     private JTextField clientNameField;
@@ -121,14 +119,12 @@ public class ERPInvoiceFrame extends JFrame {
         outputArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         this.add(new JScrollPane(this.outputArea), BorderLayout.CENTER);
 
-        class EventListener implements ActionListener {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                processOrder();
-            }
-        }
+        this.generateButton.addActionListener(this);
+    }
 
-        this.generateButton.addActionListener(new EventListener());
+    @Override
+    public void actionPerformed(ActionEvent event) {
+        this.processOrder();
     }
 
     private void processOrder() throws InvalidOrderException {
@@ -159,7 +155,8 @@ public class ERPInvoiceFrame extends JFrame {
             // As we just have two types of orders, we are not bound checking for other
             // indexes.
             if (this.serviceTypeBox.getSelectedIndex() == 0) {
-                order = new ScratchBuilderOrder(orderId, client, count, source, baseUnitPrice, specs, bareboneCost, true);
+                order = new ScratchBuilderOrder(orderId, client, count, source, baseUnitPrice, specs, bareboneCost,
+                        true);
             } else {
                 order = new ClientModdingOrder(orderId, client, count, source, baseUnitPrice, specs, true, true);
             }
@@ -182,7 +179,7 @@ public class ERPInvoiceFrame extends JFrame {
                     JOptionPane.ERROR_MESSAGE);
         } catch (InvalidOrderException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Invalid Order", JOptionPane.ERROR_MESSAGE);
-        } catch (Exception e){
+        } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Exception", JOptionPane.ERROR_MESSAGE);
         }
     }

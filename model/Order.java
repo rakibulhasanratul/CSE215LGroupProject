@@ -10,7 +10,8 @@ public abstract class Order implements Billable {
     protected int baseUnitPrice;
     protected String switchSpecSummary;
 
-    Order(String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary)
+    Order(String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
+            String switchSpecSummary)
             throws InvalidOrderException {
         this.orderID = orderID;
         this.clientName = clientName;
