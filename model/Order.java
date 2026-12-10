@@ -25,11 +25,11 @@ public abstract class Order implements Billable {
     }
 
     public String getClientName() {
-        return clientName;
+        return this.clientName;
     }
 
     public int getSwitchCount() {
-        return switchCount;
+        return this.switchCount;
     }
 
     public void setSwitchCount(int switchCount) {
@@ -37,11 +37,11 @@ public abstract class Order implements Billable {
     }
 
     public String getSwitchSource() {
-        return switchSource;
+        return this.switchSource;
     }
 
     public String getSwitchSpecSummary() {
-        return switchSpecSummary;
+        return this.switchSpecSummary;
     }
 
     public double calculateTotal(double discountPercent, double rushFee) {
