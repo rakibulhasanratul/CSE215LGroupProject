@@ -83,7 +83,7 @@ public class FileManager {
     }
 
     public List<String> loadOrderHistory() throws IOException {
-        List<String> history = new ArrayList<>();
+        List<String> history = new ArrayList<String>();
         File file = new File(this.ordersFile);
 
         if (!file.exists()) {

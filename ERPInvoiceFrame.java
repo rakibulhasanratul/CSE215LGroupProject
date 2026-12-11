@@ -59,7 +59,7 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
 
         // Setup UI
         this.setTitle("ERP Invoice Management System");
-        this.setSize(900, 500);
+        this.setSize(1024, 576);
         System.out.println("[Invoice Frame Constructor] Set title, background color, size");
 
         // this line is to make sure closing the window actually kills the program.
@@ -67,8 +67,10 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         System.out.println("[Invoice Frame Constructor] Set default closing operation to exit on close");
 
-        // layout - populating following tailwind class properties: grid-columns-2, gap-[5px]
-        JPanel form = new JPanel(new GridLayout(0, 2, 5, 5));
+        // layout - populating following tailwind class properties: grid-columns-2, gap-x-[5px], gap-y-[2px]
+        JPanel form = new JPanel(new GridLayout(0, 1, 5, 2));
+        form.setBackground(Color.white);
+        form.setPreferredSize(new Dimension(360, 0));
         form.add(new JLabel("Service Type:"));
         form.add(this.serviceTypeBox);
         form.add(new JLabel("Client Name:"));
