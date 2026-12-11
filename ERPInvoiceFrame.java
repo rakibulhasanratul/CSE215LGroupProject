@@ -50,7 +50,6 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         this.materialBox = new JComboBox<String>(materials);
         this.discountField = new JTextField("0");
         this.rushCheckBox = new JCheckBox("Rush Order");
-        this.rushCheckBox.setBackground(Color.WHITE);
         this.generateButton = new JButton("Generate Invoice");
         this.generateButton.setBackground(new Color(0, 103, 192)); // using Windows blue shade
         this.generateButton.setForeground(Color.WHITE);
@@ -61,7 +60,6 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         // Setup UI
         this.setTitle("ERP Invoice Management System");
         this.setSize(900, 500);
-        this.setBackground(Color.white);
         System.out.println("[Invoice Frame Constructor] Set title, background color, size");
 
         // this line is to make sure closing the window actually kills the program.
@@ -71,7 +69,6 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
 
         // layout - populating following tailwind class properties: grid-columns-2, gap-[5px]
         JPanel form = new JPanel(new GridLayout(0, 2, 5, 5));
-
         form.add(new JLabel("Service Type:"));
         form.add(this.serviceTypeBox);
         form.add(new JLabel("Client Name:"));

@@ -50,7 +50,7 @@ public abstract class Order implements Billable {
 
     public double calculateTotal(double discountPercent, double rushFee) {
         if (discountPercent < 0 || discountPercent > 100) {
-            throw new InvalidOrderException("Discount must be between 0% and 100%.");
+            throw new InvalidOrderException("Discount is expected between 0% and 100%. Got " + discountPercent + "%");
         }
         double subtotal = this.calculateTotal() + rushFee;
         double discount = subtotal * discountPercent / 100.00;
@@ -59,7 +59,7 @@ public abstract class Order implements Billable {
 
     public double calculateTotal(double discountPercent) {
         if (discountPercent < 0 || discountPercent > 100) {
-            throw new InvalidOrderException("Discount must be between 0% and 100%.");
+            throw new InvalidOrderException("Discount is expected between 0% and 100%. Got " + discountPercent + "%");
         }
         double subtotal = this.calculateTotal();
         double discount = subtotal * discountPercent / 100.00;
