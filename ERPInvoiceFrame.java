@@ -1,5 +1,6 @@
 import exceptions.InvalidOrderException;
 import model.ClientModdingOrder;
+import model.CustomSwitchBatchOrder;
 import model.Order;
 import model.ScratchBuilderOrder;
 import util.FileManager;
@@ -8,68 +9,36 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.List;
 
 public class ERPInvoiceFrame extends JFrame implements ActionListener {
     private final FileManager fileManager;
-    private JComboBox<String> serviceTypeBox;
-    private JTextField clientNameField;
-    private JTextField switchCountField;
-    private JComboBox<String> switchSourceBox;
-    private JComboBox<String> feelVariantBox;
-    private JComboBox<String> pinOptionBox;
-    private JComboBox<String> heightProfileBox;
-    private JComboBox<String> sprintForceBox;
-    private JComboBox<String> materialBox;
-    private JTextField discountField;
-    private JCheckBox rushCheckBox;
-    private JTextArea outputArea;
-    private JButton generateButton;
+    private final JComboBox<String> serviceTypeBox;
+    private final JTextField clientNameField;
+    private final JTextField switchCountField;
+    private final JComboBox<String> switchSourceBox;
+    private final JComboBox<String> feelVariantBox;
+    private final JComboBox<String> pinOptionBox;
+    private final JComboBox<String> heightProfileBox;
+    private final JComboBox<String> sprintForceBox;
+    private final JComboBox<String> materialBox;
+    private final JTextField discountField;
+    private final JCheckBox rushCheckBox;
+    private final JTextArea outputArea;
+    private final JButton generateButton;
 
     public ERPInvoiceFrame() {
+        final String[] serviceTypes = {"Scratch Build", "Client Modding", "Custom Switch Batch"},
+                switchSources = {"In-House Custom", "Cherry MX", "Gateron", "Kailh"},
+                feelVariants = {"Linear", "Tactile", "Clicky"},
+                pinOptions = {"5-Pin", "3-Pin"},
+                heightProfiles = {"Standard MX", "Low-Profile", "Long-Pole"},
+                sprintForceOptions = {"45g", "55g", "62g", "67g"},
+                materials = {"Nylon", "Polycarbonate", "POM"};
+
+        // initialize properties
         this.fileManager = new FileManager();
-        this.setupUI();
-
-        // load order histories at the start of the program
-        try {
-            List<String> history = this.fileManager.loadOrderHistory();
-            this.outputArea.setText("--- PAST ORDERS (" + history.size() + ") ---\n");
-            for (String order : history) {
-                this.outputArea.append(order + "\n");
-            }
-        } catch (java.io.IOException ex) {
-            outputArea.setText("Could not load order history.\n");
-        }
-    }
-
-    public static void main(String[] args) {
-        ERPInvoiceFrame frame = new ERPInvoiceFrame();
-        frame.setVisible(true);
-    }
-
-    private void setupUI() {
-        this.setTitle("ERP Invoice Management System");
-        this.setSize(750, 500);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBackground(new Color(243, 243, 243));
-        panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        this.setContentPane(panel);
-
-        // layout - populating following css properties
-        // grid-template-columns: 1fr 1fr;
-        // gap: 5px;
-        JPanel form = new JPanel(new GridLayout(1, 2, 5, 5));
-
-        final String[] serviceTypes = { "Scratch Build", "Client Modding" },
-                switchSources = { "In-House Custom", "Cherry MX", "Gateron", "Kailh" },
-                feelVariants = { "Linear", "Tactile", "Clicky" },
-                pinOptions = { "5-Pin", "3-Pin" },
-                heightProfiles = { "Standard MX", "Low-Profile", "Long-Pole" },
-                sprintForceOptions = { "45g", "55g", "62g", "67g" },
-                materials = { "Nylon", "Polycarbonate", "POM" };
-
         this.serviceTypeBox = new JComboBox<String>(serviceTypes);
         this.clientNameField = new JTextField();
         this.switchCountField = new JTextField();
@@ -80,9 +49,28 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         this.sprintForceBox = new JComboBox<String>(sprintForceOptions);
         this.materialBox = new JComboBox<String>(materials);
         this.discountField = new JTextField("0");
-
-        this.rushCheckBox = new JCheckBox("Rush Order (+2000)");
+        this.rushCheckBox = new JCheckBox("Rush Order");
+        this.rushCheckBox.setBackground(Color.WHITE);
         this.generateButton = new JButton("Generate Invoice");
+        this.generateButton.setBackground(new Color(0, 103, 192)); // using Windows blue shade
+        this.generateButton.setForeground(Color.WHITE);
+        this.generateButton.setFocusPainted(false);
+        this.generateButton.addActionListener(this);
+        System.out.println("[Invoice Frame Constructor] Instantiated each of the properties");
+
+        // Setup UI
+        this.setTitle("ERP Invoice Management System");
+        this.setSize(900, 500);
+        this.setBackground(Color.white);
+        System.out.println("[Invoice Frame Constructor] Set title, background color, size");
+
+        // this line is to make sure closing the window actually kills the program.
+        // It's annoying when I literally have to CTRL+C to kill from terminal.
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        System.out.println("[Invoice Frame Constructor] Set default closing operation to exit on close");
+
+        // layout - populating following tailwind class properties: grid-columns-2, gap-[5px]
+        JPanel form = new JPanel(new GridLayout(0, 2, 5, 5));
 
         form.add(new JLabel("Service Type:"));
         form.add(this.serviceTypeBox);
@@ -106,30 +94,49 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         form.add(this.discountField);
         form.add(this.rushCheckBox);
         form.add(this.generateButton);
+        System.out.println("[Invoice Frame Constructor] Configured CRM form");
 
         this.outputArea = new JTextArea();
         this.outputArea.setEditable(false);
+        this.outputArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        System.out.println("[Invoice Frame Constructor] Configured output area");
 
         this.add(form, BorderLayout.WEST);
-        rushCheckBox.setBackground(new Color(243, 243, 243));
-        generateButton.setBackground(new Color(0, 103, 192));
-        generateButton.setForeground(Color.WHITE);
-        generateButton.setFocusPainted(false);
-
-        outputArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         this.add(new JScrollPane(this.outputArea), BorderLayout.CENTER);
+        System.out.println("[Invoice Frame Constructor] Add form & output area to the frame");
 
-        this.generateButton.addActionListener(this);
+
+        // load order histories at the start of the program
+        try {
+            List<String> history = this.fileManager.loadOrderHistory();
+            this.outputArea.setText("--- PAST ORDERS (" + history.size() + ") ---\n");
+            for (String order : history) {
+                this.outputArea.append(order + "\n");
+            }
+            System.out.println("[Invoice Frame Constructor] Loaded order history");
+        } catch (IOException e) {
+            outputArea.setText("Could not load order history.\n");
+            System.out.println("[Exception] " + e);
+        }
+
+        this.setVisible(true);
+        System.out.println("[Invoice Frame Constructor] Triggered visibility");
+    }
+
+    static void main(String[] args) {
+        new ERPInvoiceFrame();
     }
 
     @Override
     public void actionPerformed(ActionEvent event) {
+        System.out.println("[Invoice Frame] Action triggered for " + event);
         this.processOrder();
     }
 
     private void processOrder() throws InvalidOrderException {
-        final double bareboneCost = 1200;
-        final int baseUnitPrice = 100;
+        final double bareboneCost = 1000;
+        final double rushFee = 500;
+        final double toolingSetupFee = 4000;
 
         try {
             String client = this.clientNameField.getText().trim();
@@ -138,7 +145,11 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
             }
 
             int count = Integer.parseInt(this.switchCountField.getText().trim());
+            System.out.println("[Process Order] Successfully parsed switch count from field");
+
             double discount = Double.parseDouble(this.discountField.getText().trim());
+            System.out.println("[Process Order] Successfully parsed discount percentage from field");
+
             String source = (String) this.switchSourceBox.getSelectedItem();
             String specs = "Feel Variant: " + this.feelVariantBox.getSelectedItem() + ", "
                     + "Pin Option: " + this.pinOptionBox.getSelectedItem() + ", "
@@ -147,40 +158,45 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
                     + "Material: " + this.materialBox.getSelectedItem();
 
             String orderId = "ORD-" + (System.currentTimeMillis() % 10000);
-            Order order;
+            System.out.println("[Process Order] Generated Order ID based on current time");
 
-            // business logic:
-            // if index 0 is selected, that means 'Scratch Build' Order.
-            // And for index 1, it will be 'Client Modding' Order.
-            // As we just have two types of orders, we are not bound checking for other
-            // indexes.
-            if (this.serviceTypeBox.getSelectedIndex() == 0) {
-                order = new ScratchBuilderOrder(orderId, client, count, source, baseUnitPrice, specs, bareboneCost,
-                        true);
+            Order order;
+            int serviceTypeSelection = serviceTypeBox.getSelectedIndex();
+            if (serviceTypeSelection == 0) {
+                order = new ScratchBuilderOrder(orderId, client, count, source, 30, specs, bareboneCost, true);
+            } else if (serviceTypeSelection == 1) {
+                order = new ClientModdingOrder(orderId, client, count, source, 30, specs, true, true);
             } else {
-                order = new ClientModdingOrder(orderId, client, count, source, baseUnitPrice, specs, true, true);
+                order = new CustomSwitchBatchOrder(orderId, client, count, source, 15, specs, toolingSetupFee, true);
             }
+            System.out.println("[Process Order] Created Corresponding Order object based on choice");
 
             double baseTotal = order.calculateTotal();
             double finalTotal;
             if (this.rushCheckBox.isSelected()) {
-                finalTotal = order.calculateTotal(discount, 2000);
+                finalTotal = order.calculateTotal(discount, rushFee);
             } else {
                 finalTotal = order.calculateTotal(discount);
             }
+            System.out.println("[Process Order] Calculated Final Total");
 
             this.fileManager.saveInvoiceRecord(order, finalTotal);
-            this.outputArea.setText(order.generateInvoiceSummary()
-                    + "\nBase Total: " + baseTotal
-                    + "\nFinal Total: " + finalTotal);
+            String invoiceSummary = order.generateInvoiceSummary();
+            String outputText = invoiceSummary
+                    + "\nBase Total        : " + baseTotal
+                    + "\nFinal Total       : " + finalTotal;
+            this.outputArea.setText(outputText);
+            System.out.println("[Process Order] Set generated invoice & totals in output area");
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Enter valid numbers for count and discount.", "Input Error",
-                    JOptionPane.ERROR_MESSAGE);
+            this.outputArea.setText("Error: Enter valid numbers for switch count and discount.");
+            System.out.println("[Exception] " + e);
         } catch (InvalidOrderException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Invalid Order", JOptionPane.ERROR_MESSAGE);
+            this.outputArea.setText("Failed to generate invoice. " + e.getMessage());
+            System.out.println("[Exception] " + e);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Exception", JOptionPane.ERROR_MESSAGE);
+            this.outputArea.setText("An error occurred: " + e.getMessage());
+            System.out.println("[Exception] " + e);
         }
     }
 }
