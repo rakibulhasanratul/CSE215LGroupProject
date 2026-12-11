@@ -14,20 +14,23 @@ public class FileManager {
     private final String ordersFile = "orders.txt";
     private final String inventoryFile = "inventory.txt";
 
-    public FileManager(){
+    public FileManager() {
         // the constructor only exists to check if inventory file exists or not, if it doesn't exist, we need to create one.
         File file = new File(this.inventoryFile);
         if (!file.exists()) {
+            System.out.println("[File Manager Constructor] inventory.txt does not exist");
             // create the default demo inventory list
             try (FileWriter writer = new FileWriter(this.inventoryFile)) {
-                writer.write("In-House Custom\n500\n");
-                writer.write("Cherry MX\n300\n");
-                writer.write("Gateron\n300\n");
-                writer.write("Kailh\n250\n");
+                writer.write("In-House Custom\n10000\n");
+                writer.write("Cherry MX\n3000\n");
+                writer.write("Gateron\n3000\n");
+                writer.write("Kailh\n2500\n");
+                System.out.println("[File Manager Constructor] Created " + this.inventoryFile + " with default values");
             } catch (IOException e) {
-                System.out.println("An error occurred while initializing inventory.");
+                System.out.println("[Exception] " + e);
             }
         }
+        System.out.println("[File Manager] Constructed");
     }
 
     public void saveInvoiceRecord(Order order, double finalTotal) {
@@ -52,28 +55,30 @@ public class FileManager {
                 updatedData += currentSource + "\n" + currentStock + "\n";
             }
         } catch (IOException e) {
-            System.out.println("An error occurred while reading inventory.");
+            System.out.println("[Exception] " + e);
             return;
         }
 
         try (FileWriter invoiceFileWriter = new FileWriter(this.inventoryFile)) {
             invoiceFileWriter.write(updatedData);
+            System.out.println("[Save Invoice Record] Updated inventory record");
         } catch (IOException e) {
-            System.out.println("An error occurred while updating inventory.");
+            System.out.println("[Exception] " + e);
         }
 
         // done with inventory, now we can safely save the order
         try (FileWriter orderFileWriter = new FileWriter(this.ordersFile, true)) {
-            orderFileWriter.write(order.getClass().getSimpleName() + "\n");
+            orderFileWriter.write(order.getOrderType() + "\n");
             orderFileWriter.write(order.getOrderID() + "\n");
             orderFileWriter.write(order.getClientName() + "\n");
             orderFileWriter.write(order.getSwitchCount() + "\n");
             orderFileWriter.write(order.getSwitchSource() + "\n");
             orderFileWriter.write(order.getSwitchSpecSummary() + "\n");
+            orderFileWriter.write(order.calculateTotal() + "\n");
             orderFileWriter.write(finalTotal + "\n");
-            System.out.println("File created and written successfully.");
+            System.out.println("[Save Invoice Record] Written Order (Order ID: " + order.getOrderID() + ").");
         } catch (IOException e) {
-            System.out.println("An error occurred while writing to the file.");
+            System.out.println("[Exception] " + e);
         }
     }
 
@@ -82,6 +87,7 @@ public class FileManager {
         File file = new File(this.ordersFile);
 
         if (!file.exists()) {
+            System.out.println("[Load Order History] File " + this.ordersFile + " does not exist, returning empty list");
             return history;
         }
 
@@ -93,18 +99,22 @@ public class FileManager {
                 String switchCount = reader.nextLine();
                 String switchSource = reader.nextLine();
                 String switchSpecSummary = reader.nextLine();
+                String baseTotal = reader.nextLine();
                 String finalTotal = reader.nextLine();
 
-                String toAdd = orderID + ", " + orderType + ", " + clientName
-                        + ", " + switchCount + "x " + switchSource
-                        + " (" + switchSpecSummary + ") | Final Total: " + finalTotal;
+                String toAdd = "Order ID: " + orderID + ", " + orderType + " for " + clientName
+                        + ", " + switchCount + "x " + switchSource + "(" + switchSpecSummary + ")"
+                        + ", Base Total: " + baseTotal
+                        + ", Final Total: " + finalTotal;
                 history.add(toAdd);
+                System.out.println("[Load Order History] Recovered Order (Order ID: " + orderID + ")");
             }
         } catch (IOException e) {
-            System.out.println("An error occurred while reading the file.");
+            System.out.println("[Exception] " + e);
             throw e;
         }
 
+        System.out.println("[Load Order History] Loaded orders from " + this.ordersFile);
         return history;
     }
 }
