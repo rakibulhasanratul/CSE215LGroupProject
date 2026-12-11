@@ -10,9 +10,14 @@ public abstract class Order implements Billable {
     protected int baseUnitPrice;
     protected String switchSpecSummary;
 
-    Order(String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
-            String switchSpecSummary)
+    public Order(String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary)
             throws InvalidOrderException {
+        if (switchCount <= 0) {
+            throw new InvalidOrderException("Switch count must be greater than 0.");
+        }
+        if (baseUnitPrice <= 0) {
+            throw new InvalidOrderException("Base unit price must be positive.");
+        }
         this.orderID = orderID;
         this.clientName = clientName;
         this.switchCount = switchCount;
@@ -20,6 +25,8 @@ public abstract class Order implements Billable {
         this.baseUnitPrice = baseUnitPrice;
         this.switchSpecSummary = switchSpecSummary;
     }
+
+    abstract public String getOrderType();
 
     public String getOrderID() {
         return this.orderID;
@@ -33,10 +40,6 @@ public abstract class Order implements Billable {
         return this.switchCount;
     }
 
-    public void setSwitchCount(int switchCount) {
-        this.switchCount = switchCount;
-    }
-
     public String getSwitchSource() {
         return this.switchSource;
     }
@@ -46,15 +49,20 @@ public abstract class Order implements Billable {
     }
 
     public double calculateTotal(double discountPercent, double rushFee) {
-        return -1;
+        if (discountPercent < 0 || discountPercent > 100) {
+            throw new InvalidOrderException("Discount must be between 0% and 100%.");
+        }
+        double subtotal = this.calculateTotal() + rushFee;
+        double discount = subtotal * discountPercent / 100.00;
+        return (subtotal - discount);
     }
 
     public double calculateTotal(double discountPercent) {
-        return -1;
-    }
-
-    @Override
-    public String generateRecord() {
-        return "";
+        if (discountPercent < 0 || discountPercent > 100) {
+            throw new InvalidOrderException("Discount must be between 0% and 100%.");
+        }
+        double subtotal = this.calculateTotal();
+        double discount = subtotal * discountPercent / 100.00;
+        return (subtotal - discount);
     }
 }
