@@ -6,3 +6,5 @@ out
 # Markdown personal settings
 /markdown.xml
 *.class
+invoice.txt
+orders.txt
