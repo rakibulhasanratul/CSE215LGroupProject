@@ -31,7 +31,7 @@ public class CustomSwitchBatchOrder extends Order {
         double lubingCost = this.factoryLubed ? this.switchCount * 15 : 0;
         System.out.println("[Custom Switch Batch Order] Determined lubing cost : " + lubingCost);
 
-        double manufacturingCost = this.switchCount * this.baseUnitPrice;
+        double manufacturingCost = this.switchCount * this.perSwitchPrice;
         double margin = manufacturingCost * 30 / 100.0;
         double switchesPrice = manufacturingCost + margin;
 
@@ -48,8 +48,8 @@ public class CustomSwitchBatchOrder extends Order {
     @Override
     public String generateInvoiceSummary() {
         return "CUSTOM SWITCH BATCH ORDER INVOICE\n"
-                + "Order ID            : " + getOrderID() + "\n"
-                + "Client              : " + getClientName() + "\n"
+                + "Order ID            : " + this.getOrderID() + "\n"
+                + "Client              : " + this.getClientName() + "\n"
                 + "Batch               : " + this.switchCount + "x " + this.switchSource + "\n"
                 + "Switch Spec         : " + this.switchSpecSummary + "\n"
                 + "Tooling Setup Fee   : " + this.toolingSetupFee + "\n"

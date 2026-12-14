@@ -1,7 +1,5 @@
 package model;
 
-import exceptions.InvalidOrderException;
-
 public class ClientModdingOrder extends Order {
     private final boolean requiredDesoldering;
     private final boolean foamAndStabTuning;
@@ -9,7 +7,7 @@ public class ClientModdingOrder extends Order {
     public ClientModdingOrder(
             String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
             String switchSpecSummary,
-            boolean requiredDesoldering, boolean foamAndStabTuning) throws InvalidOrderException {
+            boolean requiredDesoldering, boolean foamAndStabTuning) {
         super(orderID, clientName, switchCount, switchSource, baseUnitPrice, switchSpecSummary);
         this.requiredDesoldering = requiredDesoldering;
         this.foamAndStabTuning = foamAndStabTuning;
@@ -33,7 +31,7 @@ public class ClientModdingOrder extends Order {
         double tuningCost = this.foamAndStabTuning ? this.switchCount * 15 : 0;
         System.out.println("[Client Modding Order] Determined tuning cost : " + tuningCost);
 
-        double switchesPrice = this.switchCount * this.baseUnitPrice;
+        double switchesPrice = this.switchCount * this.perSwitchPrice;
         double switchesVat = switchesPrice * vatPercentage / 100.0;
 
         double total = (fixedCost + (switchesPrice + switchesVat) + desolderCost + tuningCost);

@@ -53,7 +53,6 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         this.generateButton = new JButton("Generate Invoice");
         this.generateButton.setBackground(new Color(0, 103, 192)); // using Windows blue shade
         this.generateButton.setForeground(Color.WHITE);
-        this.generateButton.setFocusPainted(false);
         this.generateButton.addActionListener(this);
         System.out.println("[Invoice Frame Constructor] Instantiated each of the properties");
 
@@ -64,14 +63,15 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
 
         // this line is to make sure closing the window actually kills the program.
         // It's annoying when I literally have to CTRL+C to kill from terminal.
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        System.out.println("[Invoice Frame Constructor] Set default closing operation to exit on close");
+//        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//        System.out.println("[Invoice Frame Constructor] Set default closing operation to exit on close");
 
         // layout - populating following tailwind class properties: grid-columns-2,
         // gap-x-[5px], gap-y-[2px]
-        JPanel form = new JPanel(new GridLayout(0, 1, 5, 2));
+        JPanel form = new JPanel(new GridLayout(0, 1));
         form.setBackground(Color.white);
         form.setPreferredSize(new Dimension(360, 0));
+
         form.add(new JLabel("Service Type:"));
         form.add(this.serviceTypeBox);
         form.add(new JLabel("Client Name:"));
@@ -94,11 +94,10 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         form.add(this.discountField);
         form.add(this.rushCheckBox);
         form.add(this.generateButton);
-        System.out.println("[Invoice Frame Constructor] Configured CRM form");
+        System.out.println("[Invoice Frame Constructor] Configured form");
 
         this.outputArea = new JTextArea();
         this.outputArea.setEditable(false);
-        this.outputArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         System.out.println("[Invoice Frame Constructor] Configured output area");
 
         this.add(form, BorderLayout.WEST);
@@ -114,7 +113,7 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
             }
             System.out.println("[Invoice Frame Constructor] Loaded order history");
         } catch (IOException e) {
-            outputArea.setText("Could not load order history.\n");
+            this.outputArea.setText("Could not load order history.\n");
             System.out.println("[Exception] " + e);
         }
 

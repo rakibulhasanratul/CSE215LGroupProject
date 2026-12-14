@@ -32,7 +32,7 @@ public class ScratchBuilderOrder extends Order {
         double lubingCost = this.handLubedAndFilled ? this.switchCount * 10 : 0;
         System.out.println("[Scratch Builder Order] Determined lubing cost : " + lubingCost);
 
-        double switchesPrice = this.switchCount * this.baseUnitPrice;
+        double switchesPrice = this.switchCount * this.perSwitchPrice;
         double switchesVat = switchesPrice * vatPercentage / 100.0;
 
         double bareboneKitVat = this.bareboneKitCost * vatPercentage / 100;
