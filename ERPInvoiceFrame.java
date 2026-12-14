@@ -29,13 +29,13 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
     private final JButton generateButton;
 
     public ERPInvoiceFrame() {
-        final String[] serviceTypes = {"Scratch Build", "Client Modding", "Custom Switch Batch"},
-                switchSources = {"In-House Custom", "Cherry MX", "Gateron", "Kailh"},
-                feelVariants = {"Linear", "Tactile", "Clicky"},
-                pinOptions = {"5-Pin", "3-Pin"},
-                heightProfiles = {"Standard MX", "Low-Profile", "Long-Pole"},
-                sprintForceOptions = {"45g", "55g", "62g", "67g"},
-                materials = {"Nylon", "Polycarbonate", "POM"};
+        final String[] serviceTypes = { "Scratch Build", "Client Modding", "Custom Switch Batch" },
+                switchSources = { "In-House Custom", "Cherry MX", "Gateron", "Kailh" },
+                feelVariants = { "Linear", "Tactile", "Clicky" },
+                pinOptions = { "5-Pin", "3-Pin" },
+                heightProfiles = { "Standard MX", "Low-Profile", "Long-Pole" },
+                sprintForceOptions = { "45g", "55g", "62g", "67g" },
+                materials = { "Nylon", "Polycarbonate", "POM" };
 
         // initialize properties
         this.fileManager = new FileManager();
@@ -67,7 +67,8 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         System.out.println("[Invoice Frame Constructor] Set default closing operation to exit on close");
 
-        // layout - populating following tailwind class properties: grid-columns-2, gap-x-[5px], gap-y-[2px]
+        // layout - populating following tailwind class properties: grid-columns-2,
+        // gap-x-[5px], gap-y-[2px]
         JPanel form = new JPanel(new GridLayout(0, 1, 5, 2));
         form.setBackground(Color.white);
         form.setPreferredSize(new Dimension(360, 0));
@@ -103,7 +104,6 @@ public class ERPInvoiceFrame extends JFrame implements ActionListener {
         this.add(form, BorderLayout.WEST);
         this.add(new JScrollPane(this.outputArea), BorderLayout.CENTER);
         System.out.println("[Invoice Frame Constructor] Add form & output area to the frame");
-
 
         // load order histories at the start of the program
         try {

@@ -15,7 +15,8 @@ public class FileManager {
     private final String inventoryFile = "inventory.txt";
 
     public FileManager() {
-        // the constructor only exists to check if inventory file exists or not, if it doesn't exist, we need to create one.
+        // the constructor only exists to check if inventory file exists or not, if it
+        // doesn't exist, we need to create one.
         File file = new File(this.inventoryFile);
         if (!file.exists()) {
             System.out.println("[File Manager Constructor] inventory.txt does not exist");
@@ -47,7 +48,8 @@ public class FileManager {
 
                 if (currentSource.equals(source)) {
                     if (currentStock < count) {
-                        throw new InvalidOrderException("Insufficient stock for " + source + ". Available: " + currentStock);
+                        throw new InvalidOrderException(
+                                "Insufficient stock for " + source + ". Available: " + currentStock);
                     }
                     currentStock = currentStock - count;
                 }
@@ -87,7 +89,8 @@ public class FileManager {
         File file = new File(this.ordersFile);
 
         if (!file.exists()) {
-            System.out.println("[Load Order History] File " + this.ordersFile + " does not exist, returning empty list");
+            System.out
+                    .println("[Load Order History] File " + this.ordersFile + " does not exist, returning empty list");
             return history;
         }
 

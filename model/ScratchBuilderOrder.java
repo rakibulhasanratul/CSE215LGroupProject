@@ -7,10 +7,10 @@ public class ScratchBuilderOrder extends Order {
     private final boolean handLubedAndFilled;
 
     public ScratchBuilderOrder(
-            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary,
-            double bareboneKitCost, boolean handLubedAndFilled
-    ) throws InvalidOrderException {
-        if(switchCount < 60){
+            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
+            String switchSpecSummary,
+            double bareboneKitCost, boolean handLubedAndFilled) throws InvalidOrderException {
+        if (switchCount < 60) {
             throw new InvalidOrderException("Cannot build a keyboard from scratch with less than 60 switches");
         }
         super(orderID, clientName, switchCount, switchSource, baseUnitPrice, switchSpecSummary);
@@ -37,7 +37,8 @@ public class ScratchBuilderOrder extends Order {
 
         double bareboneKitVat = this.bareboneKitCost * vatPercentage / 100;
 
-        double total = ((this.bareboneKitCost + bareboneKitVat) + (switchesPrice + switchesVat) + assemblyFee + lubingCost);
+        double total = ((this.bareboneKitCost + bareboneKitVat) + (switchesPrice + switchesVat) + assemblyFee
+                + lubingCost);
 
         System.out.println("[Scratch Builder Order] Calculated total : " + total);
         return total;

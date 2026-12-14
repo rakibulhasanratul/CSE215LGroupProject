@@ -7,13 +7,13 @@ public class ClientModdingOrder extends Order {
     private final boolean foamAndStabTuning;
 
     public ClientModdingOrder(
-            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary,
-            boolean requiredDesoldering, boolean foamAndStabTuning
-    ) throws InvalidOrderException {
+            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
+            String switchSpecSummary,
+            boolean requiredDesoldering, boolean foamAndStabTuning) throws InvalidOrderException {
         super(orderID, clientName, switchCount, switchSource, baseUnitPrice, switchSpecSummary);
         this.requiredDesoldering = requiredDesoldering;
         this.foamAndStabTuning = foamAndStabTuning;
-        System.out.println("[Client Modding Order] Constructed" );
+        System.out.println("[Client Modding Order] Constructed");
     }
 
     @Override
@@ -46,7 +46,7 @@ public class ClientModdingOrder extends Order {
         return "KEYBOARD MODDING ORDER INVOICE\n"
                 + "Order ID            : " + this.getOrderID() + "\n"
                 + "Client              : " + this.getClientName() + "\n"
-                + "Switches            : " + this.switchCount + "x " + this.switchSource
+                + "Switches            : " + this.switchCount + "x " + this.switchSource + "\n"
                 + "Switch Spec         : " + this.switchSpecSummary + "\n"
                 + "Desoldering Needed  : " + (this.requiredDesoldering ? "Yes" : "No") + "\n"
                 + "Tuning Needed       : " + (this.foamAndStabTuning ? "Yes" : "No");

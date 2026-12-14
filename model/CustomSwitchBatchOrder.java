@@ -7,16 +7,17 @@ public class CustomSwitchBatchOrder extends Order {
     private final boolean factoryLubed;
 
     public CustomSwitchBatchOrder(
-            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary,
-            double toolingSetupFee, boolean factoryLubed
-    ) throws InvalidOrderException {
+            String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
+            String switchSpecSummary,
+            double toolingSetupFee, boolean factoryLubed) throws InvalidOrderException {
         if (!(switchSource.equals("In-House Custom"))) {
             throw new InvalidOrderException("Source must be \"In-House Custom\" for Custom Switch Batch Order");
         }
 
         final int minSwitchRequirement = 200;
         if (switchCount < minSwitchRequirement) {
-            throw new InvalidOrderException("Cannot initiate a manufacturing request for less than " + minSwitchRequirement + " switches");
+            throw new InvalidOrderException(
+                    "Cannot initiate a manufacturing request for less than " + minSwitchRequirement + " switches");
         }
 
         super(orderID, clientName, switchCount, switchSource, baseUnitPrice, switchSpecSummary);

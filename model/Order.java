@@ -10,7 +10,8 @@ public abstract class Order implements Billable {
     protected int baseUnitPrice;
     protected String switchSpecSummary;
 
-    public Order(String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice, String switchSpecSummary)
+    public Order(String orderID, String clientName, int switchCount, String switchSource, int baseUnitPrice,
+            String switchSpecSummary)
             throws InvalidOrderException {
         if (switchCount <= 0) {
             throw new InvalidOrderException("Switch count must be greater than 0.");
